@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トランザクションと排他制御とは：前提と学ぶ順番｜Howtree</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="同時に動く二つのトランザクションの更新の結果を求め、ロックの掛かり方とデッドロックの防ぎ方、障害のあとのロールバックとロールフォワードの対象を判断できる。 前提の単元は0個、学習時間の目安は5時間。">
+<link rel="canonical" href="https://howtree.pages.dev/n/fe-transaction">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Howtree">
+<meta property="og:title" content="トランザクションと排他制御とは：前提と学ぶ順番｜Howtree">
+<meta property="og:description" content="同時に動く二つのトランザクションの更新の結果を求め、ロックの掛かり方とデッドロックの防ぎ方、障害のあとのロールバックとロールフォワードの対象を判断できる。 前提の単元は0個、学習時間の目安は5時間。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://howtree.pages.dev/n/fe-transaction">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Howtree", "item": "https://howtree.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "単元と到達点の一覧", "item": "https://howtree.pages.dev/n/"}, {"@type": "ListItem", "position": 3, "name": "トランザクションと排他制御", "item": "https://howtree.pages.dev/n/fe-transaction"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap narrow"><div class="hd"><a class="brand" href="../"><span class="logo"><i class="b1"></i><i class="b2"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i></span><span class="word"><small>HOW TO<br>LEARN ANYTHING</small><b>Howtree</b></span></a><div class="right"><a class="link" href="../n/">単元の一覧</a></div></div><div class="band"><div class="main"><span class="tag">単元</span><h1>トランザクションと排他制御</h1><p>同時に動く二つのトランザクションの更新の結果を求め、ロックの掛かり方とデッドロックの防ぎ方、障害のあとのロールバックとロールフォワードの対象を判断できる。</p></div><div class="stats"><div class="stat"><div class="k">前提の単元</div><div class="v">0<span class="jp">個</span></div></div><div class="stat"><div class="k">学習時間（仮の目安）</div><div class="v">5<span class="jp">時間</span></div></div></div></div><p class="note">時間は、前提をひとつも習得していない場合の合計で、実測前の仮置きです。習得済みの単元を外した自分用の経路は、ツリーで見られます。</p><div class="btns" style="margin-top:20px"><a class="btn red" href="../#/g/fe-transaction">ツリーで経路を見る</a><a class="btn" href="../#/check/fe-transaction">現在地を調べる</a></div><div class="blk concept"><div class="rule"></div><h2>トランザクションと排他制御とは</h2><p>トランザクションは、データベースへの一続きの処理を、まとめて一つとして扱う単位です。たとえば口座から口座へのお金の移動は、「出金」と「入金」の二つの更新を一つのトランザクションにします。トランザクションの終わりに、すべての更新を確定させることをコミット、途中で取り消して始める前の状態に戻すことをロールバックといいます。トランザクションには、全部の更新が行われるか一つも行われないか(原子性)、データの決まりが守られる(一貫性)、ほかのトランザクションの途中の状態に影響されない(独立性)、コミットした結果は障害があっても失われない(耐久性)の四つの性質が求められ、頭文字をとってACID特性といいます。同じデータを二つのトランザクションが同時に読んで書きかえると、先に書いた更新が後の書き込みで上書きされて消えることがあります。これを防ぐのが排他制御で、データにロックを掛けて、ほかのトランザクションを待たせます。読むだけのときは共有ロック、書きかえるときは専有ロック(排他ロック)を掛けます。共有ロックどうしは同時に掛けられますが、専有ロックはほかのどのロックとも同時には掛けられません。ロックは、ふつうトランザクションが終わる(コミットかロールバックする)まで持ち続けます。二つのトランザクションが、互いに相手の持つロックが外れるのを待って、どちらも先へ進めなくなることをデッドロックといいます。起きてしまったデッドロックは、どちらかをロールバックしてロックを外させて解きます。メモリの中身は電源が切れたり障害が起きたりすると失われますが、ディスクに書いた内容は残ります。障害に備えて、データベースは更新のたびに、更新前の値(更新前ログ)と更新後の値(更新後ログ)をログに書きます。また、ときどきチェックポイントで、メモリ上の更新をまとめてディスクに書き出します。障害のあとは、コミットしていないトランザクションの更新を更新前ログで取り消し(ロールバック)、コミットしたのにディスクに書かれていないかもしれない更新を更新後ログで書き直します(ロールフォワード)。</p><pre class="step-formula">在庫の引き当て：在庫を読む → 在庫を減らす → 注文を書く、を一つのトランザクションにし、途中で失敗したらロールバックして在庫を元に戻す
+専有ロックが掛かっている行：書きかえが終わるまで、読むだけの人も待たされる</pre><p class="note">科目Aでは、ロックの掛かり方、デッドロック、チェックポイントと障害回復の組み合わせがよく問われます。ディスクそのものが壊れたときは、バックアップから戻したうえで、更新後ログでロールフォワードします。</p></div><div class="blk"><div class="rule"></div><h2>問題で学ぶ</h2><p>同時の更新、デッドロック、障害回復を判断する</p><a class="btn red" href="../#/practice/fe-transaction">4問の例題を開く</a></div><div class="blk"><div class="rule"></div><h2>範囲を確認した資料</h2><p><a class="link" href="https://www.ipa.go.jp/shiken/kubun/fe.html" target="_blank" rel="noopener">IPA：基本情報技術者試験（試験区分の案内）</a> <span class="note">2026-12-07に確認</span></p></div><div class="blk"><div class="rule"></div><h2>この単元が要る目標</h2><div class="btns"><a class="btn" href="fe">基本情報技術者試験</a></div></div><div class="foot">HOW TO LEARN ANYTHING ｜ Howtree　<a href="../about">運営者・紹介リンク・データの扱い</a></div></div>
+</body>
+</html>
