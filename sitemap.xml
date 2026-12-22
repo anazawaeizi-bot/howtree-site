@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://howtree.pages.dev/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://howtree.pages.dev/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://howtree.pages.dev/about</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/boki-closing</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/boki-journal</loc><lastmod>2026-12-21</lastmod></url>
@@ -51,7 +51,7 @@
 <url><loc>https://howtree.pages.dev/n/fp3</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/gab</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/hoiku-haichi</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://howtree.pages.dev/n/hoiku-naitei</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://howtree.pages.dev/n/hoiku-naitei</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/hoiku-workplace</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/hs-data</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/hs-expressions</loc><lastmod>2026-12-21</lastmod></url>
@@ -74,7 +74,7 @@
 <url><loc>https://howtree.pages.dev/n/hsc-curves</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/hsc-expression</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/hsc-vector</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://howtree.pages.dev/n/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://howtree.pages.dev/n/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ip-binary</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ip-finance</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ip-law</loc><lastmod>2026-12-21</lastmod></url>
@@ -82,6 +82,8 @@
 <url><loc>https://howtree.pages.dev/n/ip-project</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ip-service</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ip</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://howtree.pages.dev/n/it-naitei</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://howtree.pages.dev/n/it-skillsheet</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/jp-reading</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/kmn-age</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/kmn-base-n</loc><lastmod>2026-12-21</lastmod></url>
@@ -164,10 +166,10 @@
 <url><loc>https://howtree.pages.dev/n/tama-logic</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/tama-reverse</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/tamatebako</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://howtree.pages.dev/n/ten-career</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://howtree.pages.dev/n/ten-interview</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://howtree.pages.dev/n/ten-career</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://howtree.pages.dev/n/ten-interview</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ten-naitei</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://howtree.pages.dev/n/ten-reg-geekly</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://howtree.pages.dev/n/ten-reg-geekly</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ten-reg-hellowork</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ten-reg-hoikushibank</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ten-reg-kensetsu</loc><lastmod>2026-12-21</lastmod></url>
@@ -176,8 +178,8 @@
 <url><loc>https://howtree.pages.dev/n/ten-reg-recruit</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ten-reg-taiz</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ten-reg-type</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://howtree.pages.dev/n/ten-resume</loc><lastmod>2026-12-21</lastmod></url>
-<url><loc>https://howtree.pages.dev/n/ten-search</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://howtree.pages.dev/n/ten-resume</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://howtree.pages.dev/n/ten-search</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/ten-taishoku</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/tgweb-classic</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://howtree.pages.dev/n/tgweb-new</loc><lastmod>2026-12-21</lastmod></url>
