@@ -41,6 +41,10 @@ button, input { font-family: inherit; }
 h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.06em; }
 .sub { font-size: 13px; font-weight: 700; color: var(--gray); }
 .muted { color: var(--gray); }
+.goals { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 2; color: var(--gray); }
+.goals p { margin: 0; }
+.goals b { color: var(--ink); margin-right: 4px; }
+.goals + .foot { margin-top: 12px; }
 .foot { margin-top: 48px; padding: 10px 0 28px; border-top: 1px solid var(--line); font-family: var(--latin); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--gray); }
 
 .band { margin-top: 24px; background: var(--red); color: #fff; padding: 28px 36px; display: flex; align-items: flex-end; gap: 24px 32px; flex-wrap: wrap; }
