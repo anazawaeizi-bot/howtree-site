@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推論（対戦）の練習問題5問と解説｜Howtree</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="解説つきの練習問題5問。リーグ戦とトーナメント戦の結果の条件から、勝敗の組み合わせをすべて書き出し、必ず言えることと、リーグ戦の結果を1通りに決めるのに足りる条件を判断できる。 前提の単元は1個、学習時間の目安は17時間。">
+<link rel="canonical" href="https://howtree.pages.dev/n/spi-inference-match">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Howtree">
+<meta property="og:title" content="推論（対戦）の練習問題5問と解説｜Howtree">
+<meta property="og:description" content="解説つきの練習問題5問。リーグ戦とトーナメント戦の結果の条件から、勝敗の組み合わせをすべて書き出し、必ず言えることと、リーグ戦の結果を1通りに決めるのに足りる条件を判断できる。 前提の単元は1個、学習時間の目安は17時間。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://howtree.pages.dev/n/spi-inference-match">
+<meta name="twitter:card" content="summary">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7419d9964f594be6a67b89bf47c99251"}'></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Howtree", "item": "https://howtree.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "単元と到達点の一覧", "item": "https://howtree.pages.dev/n/"}, {"@type": "ListItem", "position": 3, "name": "推論（対戦）", "item": "https://howtree.pages.dev/n/spi-inference-match"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap narrow"><div class="hd"><a class="brand" href="../"><span class="logo"><i class="b1"></i><i class="b2"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i></span><span class="word"><small>HOW TO<br>LEARN ANYTHING</small><b>Howtree</b></span></a><div class="right"><a class="link" href="../n/">単元の一覧</a></div></div><div class="band"><div class="main"><span class="tag">単元</span><h1>推論（対戦）</h1><p>リーグ戦とトーナメント戦の結果の条件から、勝敗の組み合わせをすべて書き出し、必ず言えることと、リーグ戦の結果を1通りに決めるのに足りる条件を判断できる。</p></div><div class="stats"><div class="stat"><div class="k">前提の単元</div><div class="v">1<span class="jp">個</span></div></div><div class="stat"><div class="k">学習時間（仮の目安）</div><div class="v">17<span class="jp">時間</span></div></div></div></div><p class="note">時間は、前提をひとつも習得していない場合の合計で、実測前の仮置きです。習得済みの単元を外した自分用の経路は、ツリーで見られます。</p><div class="btns" style="margin-top:20px"><a class="btn red" href="../#/g/spi-inference-match">ツリーで経路を見る</a><a class="btn" href="../#/check/spi-inference-match">現在地を調べる</a></div><div class="blk concept"><div class="rule"></div><h2>推論（対戦）とは</h2><p>推論（対戦）は、何チームかの試合の結果の一部が示され、残りの勝敗について必ず言えることを判断する問題です。リーグ戦（総当たり戦。どのチームとも1回ずつ対戦）では、nチームのとき、1チームの試合数は n − 1、全体の試合数は n × (n − 1) ÷ 2 です。引き分けがなければ、1試合で勝ちと負けが一つずつ生まれるので、全チームの勝ち数の合計も、負け数の合計も、試合数と等しくなります。わかっている勝ち数を合計から引くと、残りのチームの勝ち数がしぼれます。勝敗を表にまとめ、決まっている対戦から埋め、残りの対戦の勝ち負けを場合分けして、条件に合う組み合わせをすべて書き出します。トーナメント戦（負けたら終わりの勝ち抜き戦）では、1試合ごとに1チームが消え、優勝の1チームだけが残るので、試合数はチーム数 − 1 です。1回戦のないチームがあると、優勝までに戦う試合数がチームによって違います。どの条件があれば結果が決まるかを問われたら、その条件を加えて、書き出した組み合わせのうち1通りだけが残るかを数えます。</p><pre class="step-formula">A、B、Cの3チームがリーグ戦を行い、引き分けはなかった。Aは2勝した。
+
+試合数：3 × 2 ÷ 2 ＝ 3
+勝ち数の合計：3
+BとCの勝ち数の合計：3 − 2 ＝ 1（BとCの対戦の勝者だけが1勝）
+
+組み合わせ：Bが勝った場合と、Cが勝った場合の2通り
+必ず正しい：BとCのどちらか一方は全敗</pre><p class="note">本試験では、ア〜ウの正誤の組み合わせを選ぶ形や、どの条件が加われば結果が決まるかを選ぶ形で問われます。ここでは、正しいものをすべて選ぶ形にしています。</p></div><div class="blk"><div class="rule"></div><h2>推論（対戦）までに進む順番</h2><div class="steps"><a class="step" href="spi-inference"><span class="no">1</span><span class="t">推論</span><span class="h">約12 H</span></a></div></div><div class="blk" id="practice"><div class="rule"></div><h2>推論（対戦）の練習問題（5問・解説つき）</h2><p>リーグ戦は、どのチームとも1回ずつ対戦するものとします。どの問題も引き分けはありません。問題文に書いていない事情はないものとします。</p><article class="exercise static"><div class="sub">問題 1　全勝のチームがいるリーグ戦</div><h3>A、B、C、Dの4チームがリーグ戦を行いました。次のことがわかっています。
+① Aは全勝した。
+② BはCに勝った。
+③ Dは1勝だけした。
+次のア〜ウのうち、必ず正しいと言えるものをすべて選んでください。</h3><ul class="options"><li><b>ア</b>Cの勝ち数は1以下である</li><li><b>イ</b>Bは2勝した</li><li><b>ウ</b>Dに勝ったチームは2チームである</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：アとウ</p><table class="verdicts"><tr><th>ア</th><td class="mark">○</td><td>組み合わせは、DがBに勝った場合（A3勝・B1勝・C1勝・D1勝）と、DがCに勝った場合（A3勝・B2勝・C0勝・D1勝）の2通りで、Cは1勝か0勝。</td></tr><tr><th>イ</th><td class="mark">×</td><td>DがBに勝った場合、Bの勝ちはCに勝った1勝だけ。</td></tr><tr><th>ウ</th><td class="mark">○</td><td>DがBに勝った場合はAとCが、DがCに勝った場合はAとBがDに勝っていて、どちらも2チーム。</td></tr></table><div class="static-step"><h4>1. 決まっている対戦を埋める</h4><pre class="step-formula">試合数：4 × 3 ÷ 2 ＝ 6
+A ＞ B、A ＞ C、A ＞ D（①）
+B ＞ C（②）
+残り：B 対 D、C 対 D</pre><p>Aは全勝なので、Aの3試合はすべてAの勝ちです。残っている対戦は、BとD、CとDの2試合です。</p></div><div class="static-step"><h4>2. Dの1勝がどちらかで場合分けする</h4><pre class="step-formula">DがBに勝つ → CとDの対戦はCの勝ち
+　A3勝、B1勝、C1勝、D1勝
+DがCに勝つ → BとDの対戦はBの勝ち
+　A3勝、B2勝、C0勝、D1勝</pre><p>Dは1勝だけなので、残りの2試合のうち、Dが勝つのは一方だけです。どちらも勝ち数の合計は6で、試合数と合います。</p></div><div class="static-step"><h4>3. 2通りを並べて、ア〜ウを調べる</h4><pre class="step-formula">ア：Cは1勝か0勝 → 言える
+イ：1つ目でBは1勝 → 言えない
+ウ：Dに勝ったのは、1つ目でAとC、2つ目でAとB → どちらも2チーム → 言える</pre><p>必ず正しいと言えるのは、アとウです。</p></div></details></article><article class="exercise static"><div class="sub">問題 2　勝ち数の合計から残りを決める</div><h3>A、B、C、D、Eの5チームがリーグ戦を行いました。次のことがわかっています。
+① Aは4勝、Bは3勝、Cは2勝した。
+② Dの勝ち数はEの勝ち数より多い。
+次のア〜ウのうち、必ず正しいと言えるものをすべて選んでください。</h3><ul class="options"><li><b>ア</b>Eは1試合も勝たなかった</li><li><b>イ</b>DはEに勝った</li><li><b>ウ</b>CはBに勝った</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：アとイ</p><table class="verdicts"><tr><th>ア</th><td class="mark">○</td><td>勝ち数の合計は試合数の10で、DとEの勝ち数の合計は 10 − 9 ＝ 1。DがEより多いので、Dが1勝、Eが0勝。</td></tr><tr><th>イ</th><td class="mark">○</td><td>Eは0勝なので、Eはどの試合にも負けている。DとEの対戦も、Dの勝ち。</td></tr><tr><th>ウ</th><td class="mark">×</td><td>Aは4勝で全勝なので、Bの負けはAに負けた1敗だけ。BはC、D、Eに勝っている。</td></tr></table><div class="static-step"><h4>1. 試合数と勝ち数の合計を求める</h4><pre class="step-formula">試合数：5 × 4 ÷ 2 ＝ 10
+勝ち数の合計：10
+DとEの勝ち数の合計：10 − (4 ＋ 3 ＋ 2) ＝ 1</pre><p>引き分けがないので、勝ち数の合計は試合数と等しくなります。</p></div><div class="static-step"><h4>2. DとEの勝ち数を決める</h4><pre class="step-formula">D1勝・E0勝（D ＞ E：合う）
+D0勝・E1勝（合わない）</pre><p>②から、Dが1勝、Eが0勝の1通りです。</p></div><div class="static-step"><h4>3. ア〜ウを調べる</h4><pre class="step-formula">ア：Eは0勝 → 言える
+イ：Eは全敗なので、DとEの対戦はDの勝ち → 言える
+ウ：Aは4戦全勝 → Bの1敗はAとの対戦 → BはCに勝っている → 誤り</pre><p>1チームの試合数は4なので、4勝のAは全勝、3勝のBは1敗だけです。必ず正しいと言えるのは、アとイです。</p></div></details></article><article class="exercise static"><div class="sub">問題 3　1回戦のないチームがあるトーナメント</div><h3>6チームがトーナメント戦（負けたら終わりの勝ち抜き戦）を行いました。1回戦は4チームが2試合を行い、勝った2チームと、1回戦のない2チームの合わせて4チームで準決勝を2試合、勝った2チームで決勝を行いました。準決勝では、1回戦のない2チームが、それぞれ1回戦を勝ったチームと対戦しました。
+次のア〜ウのうち、必ず正しいと言えるものをすべて選んでください。</h3><ul class="options"><li><b>ア</b>試合は全部で5試合行われた</li><li><b>イ</b>優勝したチームは3試合を戦った</li><li><b>ウ</b>1勝もできなかったチームは2チームである</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：アだけ</p><table class="verdicts"><tr><th>ア</th><td class="mark">○</td><td>1回戦2試合、準決勝2試合、決勝1試合で5試合。1試合ごとに1チームが消え、優勝の1チームが残るので、6 − 1 ＝ 5 とも求められる。</td></tr><tr><th>イ</th><td class="mark">×</td><td>1回戦のないチームが優勝すると、準決勝と決勝の2試合だけ。</td></tr><tr><th>ウ</th><td class="mark">×</td><td>1回戦で負けた2チームのほかに、1回戦のないチームが準決勝で負けると、そのチームも0勝で終わる。</td></tr></table><div class="static-step"><h4>1. 試合数を数える</h4><pre class="step-formula">1回戦：2試合
+準決勝：2試合
+決勝：1試合
+合計：5試合（＝ 6 − 1）</pre><p>負けたら終わりなので、優勝以外の5チームは、どこかで1回ずつ負けています。</p></div><div class="static-step"><h4>2. 優勝したチームの試合数を場合分けする</h4><pre class="step-formula">1回戦から出たチーム：1回戦、準決勝、決勝の3試合
+1回戦のないチーム：準決勝、決勝の2試合</pre><p>どちらのチームも優勝できるので、優勝したチームの試合数は決まりません。</p></div><div class="static-step"><h4>3. 0勝のチームを数える</h4><pre class="step-formula">1回戦で負けた：2チーム（必ず0勝）
+1回戦のないチームが準決勝で負けた：0〜2チーム（0勝）
+0勝のチーム：2〜4チーム</pre><p>1回戦のないチームは、準決勝で負けると1勝もせずに終わります。必ず正しいと言えるのは、アだけです。</p></div></details></article><article class="exercise static"><div class="sub">問題 4　結果を1通りに決める条件</div><h3>A、B、C、Dの4チームがリーグ戦を行いました。次のことがわかっています。
+① AとBは、どちらも2勝1敗だった。
+② AはBに勝った。
+次のア〜ウのうち、どれか一つを加えれば全試合の勝敗が1通りに決まるものを、すべて選んでください。</h3><ul class="options"><li><b>ア</b>CはDに勝った</li><li><b>イ</b>Cは全敗だった</li><li><b>ウ</b>Dは全敗だった</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：イとウ</p><table class="verdicts"><tr><th>ア</th><td class="mark">×</td><td>CがDに勝つ組み合わせは2通り残り、1通りに決まらない。</td></tr><tr><th>イ</th><td class="mark">○</td><td>Cが0勝なのは、A ＞ C、B ＞ C、B ＞ D、D ＞ A、D ＞ C の組み合わせだけで、1通りに決まる。</td></tr><tr><th>ウ</th><td class="mark">○</td><td>Dが0勝なのは、A ＞ D、B ＞ D、B ＞ C、C ＞ A、C ＞ D の組み合わせだけで、1通りに決まる。</td></tr></table><div class="static-step"><h4>1. Aの1敗とBの1敗を決める</h4><pre class="step-formula">Bの1敗：Aとの対戦（②）→ B ＞ C、B ＞ D
+Aの1敗：Cとの対戦か、Dとの対戦</pre><p>BはAに負けているので、残りのCとDには勝っています。AはBに勝ったので、あと1勝1敗をCとDで分けます。</p></div><div class="static-step"><h4>2. 残りのCとDの対戦も入れて、すべて書き出す</h4><pre class="step-formula">AがDに負けた（A ＞ C、D ＞ A）
+　C ＞ D → C1勝・D1勝
+　D ＞ C → C0勝・D2勝
+AがCに負けた（A ＞ D、C ＞ A）
+　C ＞ D → C2勝・D0勝
+　D ＞ C → C1勝・D1勝</pre><p>勝ち数の合計は、どれも 2 ＋ 2 ＋ C ＋ D ＝ 6 になり、試合数と合います。4通りあるので、まだ決まりません。</p></div><div class="static-step"><h4>3. 条件を一つずつ加えて、残る組み合わせを数える</h4><pre class="step-formula">ア（C ＞ D）：AがDに負けた・C ＞ D、AがCに負けた・C ＞ D → 2通り
+イ（C0勝）：AがDに負けた・D ＞ C → 1通り
+ウ（D0勝）：AがCに負けた・C ＞ D → 1通り</pre><p>加えたあとに残る組み合わせが1通りだけなら、その条件で決まります。1通りに決まるのは、イとウです。</p></div></details></article><article class="exercise static"><div class="sub">問題 5　負け数から勝ち数を求める</div><h3>A、B、C、Dの4チームがリーグ戦を行いました。負けた数は、Aが1敗、Bが2敗、Cが2敗でした。
+次のア〜ウのうち、必ず正しいと言えるものをすべて選んでください。</h3><ul class="options"><li><b>ア</b>Dは2勝した</li><li><b>イ</b>AはDに負けた</li><li><b>ウ</b>BとCの勝ち数は同じである</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：アとウ</p><table class="verdicts"><tr><th>ア</th><td class="mark">○</td><td>負け数の合計は試合数の6で、Dは 6 − (1 ＋ 2 ＋ 2) ＝ 1敗。1チームの試合数は3なので、Dは2勝。</td></tr><tr><th>イ</th><td class="mark">×</td><td>A ＞ D、B ＞ C、C ＞ A、D ＞ B、D ＞ C、A ＞ B の組み合わせでも条件に合い、このときAはDに勝っている。</td></tr><tr><th>ウ</th><td class="mark">○</td><td>1チームの試合数は3なので、2敗のBとCは、どちらも1勝。</td></tr></table><div class="static-step"><h4>1. 負け数の合計からDの負け数を求める</h4><pre class="step-formula">試合数：4 × 3 ÷ 2 ＝ 6
+負け数の合計：6
+Dの負け数：6 − (1 ＋ 2 ＋ 2) ＝ 1</pre><p>引き分けがないので、1試合で負けが一つ生まれ、負け数の合計も試合数と等しくなります。</p></div><div class="static-step"><h4>2. 勝ち数に直す</h4><pre class="step-formula">勝ち数 ＝ 3 − 負け数
+A：2勝、B：1勝、C：1勝、D：2勝</pre><p>1チームの試合数は3なので、勝ち数は3から負け数を引いて求めます。</p></div><div class="static-step"><h4>3. AとDの対戦が決まるかを調べる</h4><pre class="step-formula">D ＞ A の例：A ＞ B、A ＞ C、B ＞ C、C ＞ D、D ＞ A、D ＞ B
+A ＞ D の例：A ＞ B、A ＞ D、B ＞ C、C ＞ A、D ＞ B、D ＞ C
+ア：Dは2勝 → 言える
+イ：2つ目でAはDに勝っている → 言えない
+ウ：BもCも1勝 → 言える</pre><p>どちらの例も、A2勝・B1勝・C1勝・D2勝で条件に合います。必ず正しいと言えるのは、アとウです。</p></div></details></article><a class="btn red" href="../#/practice/spi-inference-match">一問ずつ解く画面で開く</a></div><div class="blk"><div class="rule"></div><h2>読む資料</h2><div class="book"><div class="cover"><span>SPI3をひとつひとつわかりやすく。2028年度版</span></div><div class="info"><div class="meta"><span class="badge">本</span></div><span class="t">SPI3をひとつひとつわかりやすく。2028年度版</span><span class="a">Gakken</span><span class="a">前提: 四則計算・分数・割合。同じ本を複数の単元で使います。単元ごとに買い直す必要はありません。</span><div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/4058026162" target="_blank" rel="noopener">Amazonで見る</a><a class="link" href="https://hon.gakken.jp/info/n20260521EPR0000572" target="_blank" rel="noopener">正誤表</a></div></div></div></div><div class="blk"><div class="rule"></div><h2>この単元が要る目標</h2><div class="btns"><a class="btn" href="spi">SPI</a><a class="btn" href="spi-nonverbal">SPI非言語</a></div></div><nav class="goals" aria-label="到達点"><p><b>資格・試験の勉強の順番</b>　<a href="../n/boki2">日商簿記2級</a> ｜ <a href="../n/boki3">日商簿記3級</a> ｜ <a href="../n/fe">基本情報技術者試験</a> ｜ <a href="../n/fp3">FP3級</a> ｜ <a href="../n/ip">ITパスポート</a> ｜ <a href="../n/kmn-suuteki">公務員の数的処理</a> ｜ <a href="../n/kounin-math">高卒認定の数学</a> ｜ <a href="../n/spi">SPI</a> ｜ <a href="../n/takken">宅建(宅地建物取引士試験)</a> ｜ <a href="../n/tamatebako">玉手箱</a> ｜ <a href="../n/tgweb">TG-WEB</a></p><p><b>就活・転職</b>　<a href="../n/game-naitei">ゲーム業界の転職の内定</a> ｜ <a href="../n/hoiku-naitei">保育士の転職の内定</a> ｜ <a href="../n/it-naitei">ITエンジニアの転職の内定</a> ｜ <a href="../n/kaigo-naitei">介護職の転職の内定</a> ｜ <a href="../n/shu-naitei">内定</a> ｜ <a href="../n/ten-naitei">転職の内定</a></p></nav><div class="foot">HOW TO LEARN ANYTHING ｜ Howtree　<a href="../about">運営者・紹介リンク・データの扱い</a></div></div>
+</body>
+</html>
