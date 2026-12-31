@@ -132,6 +132,8 @@ h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.06em; }
 .step { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 50px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font-size: 15px; text-align: left; cursor: pointer; }
 .step:hover { background: #ECEEF2; }
 .step .no { width: 30px; height: 30px; flex: none; background: var(--red); color: #fff; text-align: center; font-family: var(--latin); font-size: 16px; font-weight: 700; line-height: 30px; }
+.toc h3 { margin: 22px 0 0; font-size: 17px; }
+.toc .step .no { width: auto; min-width: 30px; padding: 0 5px; font-size: 14px; }
 .step .t { flex: 1; min-width: 0; font-weight: 700; }
 .step .h { font-family: var(--latin); font-size: 16px; font-weight: 600; letter-spacing: 0.04em; color: var(--gray); }
 .detail h3 { margin: 12px 0 0; font-size: 26px; line-height: 1.3; font-weight: 900; letter-spacing: 0.04em; }
