@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アルゴリズムと擬似言語の練習問題10問と解説｜Howtree</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="解説つきの練習問題10問。擬似言語で書かれた手順を1行ずつたどって変数や配列の値を求め、線形探索と2分探索で比べる回数、整列の途中の並び、スタックとキューから取り出す順を求められる。 前提の単元は5個、学習時間の目安は10時間（学校で習う土台を除く）。">
+<link rel="canonical" href="https://howtree.pages.dev/n/ip-algorithm">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Howtree">
+<meta property="og:title" content="アルゴリズムと擬似言語の練習問題10問と解説｜Howtree">
+<meta property="og:description" content="解説つきの練習問題10問。擬似言語で書かれた手順を1行ずつたどって変数や配列の値を求め、線形探索と2分探索で比べる回数、整列の途中の並び、スタックとキューから取り出す順を求められる。 前提の単元は5個、学習時間の目安は10時間（学校で習う土台を除く）。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://howtree.pages.dev/n/ip-algorithm">
+<meta name="twitter:card" content="summary">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7419d9964f594be6a67b89bf47c99251"}'></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Howtree", "item": "https://howtree.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "単元と到達点の一覧", "item": "https://howtree.pages.dev/n/"}, {"@type": "ListItem", "position": 3, "name": "アルゴリズムと擬似言語", "item": "https://howtree.pages.dev/n/ip-algorithm"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap narrow"><div class="hd"><a class="brand" href="../"><span class="logo"><i class="b1"></i><i class="b2"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i></span><span class="word"><small>HOW TO<br>LEARN ANYTHING</small><b>Howtree</b></span></a><div class="right"><a class="link" href="../n/">単元の一覧</a></div></div><div class="band"><div class="main"><span class="tag">単元</span><h1>アルゴリズムと擬似言語</h1><p>擬似言語で書かれた手順を1行ずつたどって変数や配列の値を求め、線形探索と2分探索で比べる回数、整列の途中の並び、スタックとキューから取り出す順を求められる。</p></div><div class="stats"><div class="stat"><div class="k">前提の単元</div><div class="v">5<span class="jp">個</span></div></div><div class="stat"><div class="k">学習時間（仮の目安）</div><div class="v">10<span class="jp">時間</span></div></div></div></div><p class="note">時間は、この目標のための単元の合計です。ほかに、学校で習う土台（中学までの数学）の単元が5個・約103時間あり、習っていれば要りません。前提をひとつも習得していない場合の合計は約113時間です。どれも実測前の仮置きです。習得済みの単元を外した自分用の経路は、ツリーで見られます。</p><div class="btns" style="margin-top:20px"><a class="btn red" href="../#/g/ip-algorithm">ツリーで経路を見る</a><a class="btn" href="../#/check/ip-algorithm">現在地を調べる</a></div><div class="blk concept"><div class="rule"></div><h2>アルゴリズムと擬似言語とは</h2><p>アルゴリズムは、問題を解くための手順を、決まった順に並べたものです。手順は、上から順に行う順次、条件によって行う処理を変える選択(分岐)、同じ処理を繰り返す繰返しの三つの組合せで書けます。手順を図で表したものが流れ図(フローチャート)で、始めと終わりを角の丸い端子、処理を長方形、条件による分かれ道をひし形、繰返しの範囲を上下一組のループ端の記号で表します。
+
+ITパスポート試験では、手順を擬似言語という試験用の書き方でも示します。値を入れておく入れ物を変数といい、「整数型: x」のように、入れる値の種類と名前を宣言します。「x ← 式」は、右の式を先に計算し、その結果を左の変数に入れる代入です。代入すると、変数の前の値は消えます。「if (条件)」は、条件が成り立つときだけ、endif までの処理を行います。「elseif」は、上の条件が成り立たなかったときに次の条件を調べ、「else」は、どの条件も成り立たなかったときの処理です。「while (条件)」は、条件が成り立つあいだ、endwhile までの処理を繰り返します。条件は毎回、処理の前に調べます。「for (i を 1 から 5 まで 1 ずつ増やす)」は、i を 1、2、3、4、5 と変えながら、endfor までの処理を繰り返します。配列は、同じ種類の値を一列に並べた変数で、a[3] は配列 a の3番目の値(要素)を表します。試験では、ふつう要素番号は1から始めます。「○整数型: f(整数型: m)」のように書いたものは関数で、かっこの中の値(引数)を受け取って処理し、return で結果(戻り値)を返します。条件の式の「≧」は以上、「≦」は以下、「＞」はより大きい、「＜」は未満、「≠」は等しくないことを表します。
+
+探索は、たくさんのデータの中から目的の値を探すことです。線形探索は、先頭から一つずつ順に比べていく方法で、並び順を問いません。2分探索は、小さい順(または大きい順)に並んだデータだけに使える方法で、探す範囲の真ん中の値と比べ、目的の値が大きいか小さいかで、探す範囲を半分ずつに狭めていきます。データの数が多いほど、2分探索の方が比べる回数はずっと少なくなります。整列(ソート)は、データを決まった順に並べかえることです。隣どうしを比べて、順が逆なら入れかえることを端から繰り返す方法(バブルソート)では、1回通して比べ終えるたびに、いちばん大きい値(または小さい値)が端に決まります。
+
+データのしまい方をデータ構造といいます。スタックは、最後に入れたものを最初に取り出す(後入れ先出し、LIFO)構造で、積み重ねた皿を上から取るのと同じです。キューは、最初に入れたものを最初に取り出す(先入れ先出し、FIFO)構造で、窓口の行列と同じです。</p><pre class="step-formula">代入の例
+　整数型: t ← 2
+　t ← t × 4 + 1　…　右の 2 × 4 + 1 を先に計算し、t は9になる
+配列の例
+　整数型の配列: c ← {6, 3, 8}　…　c[1] は6、c[2] は3、c[3] は8
+2分探索の真ん中の決め方(問題文で決めることが多い)
+　(範囲の左端の要素番号 ＋ 右端の要素番号) ÷ 2 の小数点以下を切り捨てる
+　例　1番目から6番目までが範囲なら、(1 + 6) ÷ 2 = 3.5 → 3番目</pre><p class="note">プログラムを読むときは、変数ごとに欄を作った表を書き、1行実行するたびに値を書きかえていくと、取り違えが減ります。擬似言語の書き方は、問題文の注記があればそれに従います。</p></div><div class="breakdown"><div class="sub">時間の内訳</div><div class="bd-row"><span class="bd-name">中学までの数学</span><span class="bd-bar"><i style="width:91.2%"></i></span><span class="bd-v">103時間・5単元</span></div><div class="bd-row"><span class="bd-name">ITパスポート</span><span class="bd-bar"><i style="width:8.8%"></i></span><span class="bd-v">10時間・1単元</span></div></div><div class="blk"><div class="rule"></div><h2>アルゴリズムと擬似言語までに進む順番</h2><div class="steps"><a class="step" href="math-addsub"><span class="no">1</span><span class="t">たし算ひき算</span><span class="h">約10 H</span></a><a class="step" href="math-muldiv"><span class="no">2</span><span class="t">かけ算わり算</span><span class="h">約20 H</span></a><a class="step" href="math-fraction"><span class="no">3</span><span class="t">小数と分数</span><span class="h">約40 H</span></a><a class="step" href="math-negative"><span class="no">4</span><span class="t">正負の数</span><span class="h">約13 H</span></a><a class="step" href="math-letters"><span class="no">5</span><span class="t">文字と式</span><span class="h">約20 H</span></a></div></div><div class="blk" id="practice"><div class="rule"></div><h2>アルゴリズムと擬似言語の練習問題（10問・解説つき）</h2><p>変数ごとに欄を作り、1行実行するたびに値を書きかえる。配列の要素番号は1から始まります。本試験は四肢択一(ア〜エから1つ選ぶ)で、ここでも同じ形で問います。</p><article class="exercise static"><div class="sub">問題 1　代入を順にたどる</div><h3>次のプログラムを実行し終えたときの、変数 y の値はいくつでしょうか。次のア〜エから1つ選んでください。</h3><pre class="code">整数型: x ← 3
+整数型: y ← 5
+x ← x + y
+y ← x − y</pre><ul class="options"><li><b>ア</b>3</li><li><b>イ</b>5</li><li><b>ウ</b>8</li><li><b>エ</b>−2</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：ア</p><table class="verdicts"><tr><th>ア</th><td class="mark">○</td><td>3行目で x は 3 + 5 = 8 になり、4行目で y は 8 − 5 = 3 になります。</td></tr><tr><th>イ</th><td class="mark">×</td><td>4行目の代入を行う前の y の値です。</td></tr><tr><th>ウ</th><td class="mark">×</td><td>3行目を実行した後の x の値です。</td></tr><tr><th>エ</th><td class="mark">×</td><td>4行目で、x を最初の3のまま計算しています。3行目で x は8に書きかわっています。</td></tr></table><div class="static-step"><h4>1. 3行目を実行する</h4><pre class="step-formula">x ← 3 + 5 = 8</pre><p>代入で x の前の値3は消え、8になります。y は5のままです。</p></div><div class="static-step"><h4>2. 4行目を実行する</h4><pre class="step-formula">y ← 8 − 5 = 3</pre><p>x には、もう8が入っています。答えはアです。</p></div></details></article><article class="exercise static"><div class="sub">問題 2　条件で分かれる料金</div><h3>ある部品の通販の会社は、注文の金額から送料を決める次の関数 soryo を使っている。soryo(3000) を呼び出したときの戻り値はいくつでしょうか。次のア〜エから1つ選んでください。</h3><pre class="code">○整数型: soryo(整数型: kingaku)
+  整数型: s ← 600
+  if (kingaku ≧ 5000)
+    s ← 0
+  elseif (kingaku ≧ 3000)
+    s ← 300
+  endif
+  return s</pre><ul class="options"><li><b>ア</b>0</li><li><b>イ</b>300</li><li><b>ウ</b>600</li><li><b>エ</b>900</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：イ</p><table class="verdicts"><tr><th>ア</th><td class="mark">×</td><td>3000は5000以上ではないので、最初の条件は成り立ちません。</td></tr><tr><th>イ</th><td class="mark">○</td><td>最初の条件は成り立たず、次の条件「3000以上」は3000を含むので成り立ち、s は300になります。</td></tr><tr><th>ウ</th><td class="mark">×</td><td>「≧」を「より大きい」と読むと、どちらの条件も成り立たないと考えてしまいます。≧は、その値を含みます。</td></tr><tr><th>エ</th><td class="mark">×</td><td>最初の600に300を足していますが、s ← 300 は足し算ではなく、300を入れ直す代入です。</td></tr></table><div class="static-step"><h4>1. 最初の条件を調べる</h4><pre class="step-formula">3000 ≧ 5000 → 成り立たない</pre><p>s は600のままで、elseif の条件へ進みます。</p></div><div class="static-step"><h4>2. 次の条件を調べる</h4><pre class="step-formula">3000 ≧ 3000 → 成り立つ → s ← 300</pre><p>≧は以上なので、3000そのものも含みます。s に300が入り、前の600は消えます。答えはイです。</p></div></details></article><article class="exercise static"><div class="sub">問題 3　while の繰り返しの回数</div><h3>次のプログラムを実行し終えたときの、変数 k の値はいくつでしょうか。次のア〜エから1つ選んでください。</h3><pre class="code">整数型: n ← 1
+整数型: k ← 0
+while (n ＜ 50)
+  n ← n × 3
+  k ← k + 1
+endwhile</pre><ul class="options"><li><b>ア</b>3</li><li><b>イ</b>81</li><li><b>ウ</b>4</li><li><b>エ</b>5</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：ウ</p><table class="verdicts"><tr><th>ア</th><td class="mark">×</td><td>n が27になったところで止めています。27は50未満なので、もう一度繰り返します。</td></tr><tr><th>イ</th><td class="mark">×</td><td>繰り返しを終えたときの n の値です。問われているのは k です。</td></tr><tr><th>ウ</th><td class="mark">○</td><td>n は 3、9、27、81 と4回変わり、81になったところで条件が成り立たなくなるので、k は4です。</td></tr><tr><th>エ</th><td class="mark">×</td><td>n が81になった後にもう一度数えています。条件は処理の前に調べるので、81 ＜ 50 が成り立たない時点で終わります。</td></tr></table><div class="static-step"><h4>1. 表にして、1回ずつたどる</h4><pre class="step-formula">1回目：n ← 1 × 3 = 3、k ← 1
+2回目：n ← 3 × 3 = 9、k ← 2
+3回目：n ← 9 × 3 = 27、k ← 3
+4回目：n ← 27 × 3 = 81、k ← 4</pre><p>毎回、処理の前に n ＜ 50 を調べます。1、3、9、27 のときは成り立つので、処理を行います。</p></div><div class="static-step"><h4>2. 止まる時点を確かめる</h4><pre class="step-formula">81 ＜ 50 → 成り立たない → 繰り返しを終える</pre><p>k は4のままで終わります。答えはウです。</p></div></details></article><article class="exercise static"><div class="sub">問題 4　条件に合う要素を数える</div><h3>ある文具店の商品の在庫数を配列 zaiko に入れ、在庫が少ない商品の数を次のプログラムで数えた。実行し終えたときの、変数 cnt の値はいくつでしょうか。次のア〜エから1つ選んでください。</h3><pre class="code">整数型の配列: zaiko ← {12, 7, 0, 15, 4}
+整数型: cnt ← 0
+整数型: i
+for (i を 1 から zaikoの要素数 まで 1 ずつ増やす)
+  if (zaiko[i] ＜ 5)
+    cnt ← cnt + 1
+  endif
+endfor</pre><ul class="options"><li><b>ア</b>1</li><li><b>イ</b>2</li><li><b>ウ</b>4</li><li><b>エ</b>5</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：イ</p><table class="verdicts"><tr><th>ア</th><td class="mark">×</td><td>0を数えていません。0も5未満です。</td></tr><tr><th>イ</th><td class="mark">○</td><td>5未満の要素は、zaiko[3] の0と zaiko[5] の4の二つです。</td></tr><tr><th>ウ</th><td class="mark">×</td><td>5未満の要素の値 0 と 4 を足した数です。cnt には値を足さず、1ずつ増やすので、個数を数えます。</td></tr><tr><th>エ</th><td class="mark">×</td><td>要素の数です。cnt が増えるのは、if の条件が成り立つときだけです。</td></tr></table><div class="static-step"><h4>1. 要素ごとに条件を調べる</h4><pre class="step-formula">zaiko[1]：12 ＜ 5 → 成り立たない
+zaiko[2]：7 ＜ 5 → 成り立たない
+zaiko[3]：0 ＜ 5 → 成り立つ、cnt ← 1
+zaiko[4]：15 ＜ 5 → 成り立たない
+zaiko[5]：4 ＜ 5 → 成り立つ、cnt ← 2</pre><p>要素の数は5なので、i は1から5まで変わります。</p></div><div class="static-step"><h4>2. 数えた結果を読む</h4><pre class="step-formula">cnt ＝ 2</pre><p>cnt は条件が成り立つたびに1増えるので、条件に合う要素の個数になります。答えはイです。</p></div></details></article><article class="exercise static"><div class="sub">問題 5　線形探索で比べる回数</div><h3>ある倉庫で、棚にある商品の番号を、次の順に並べた配列がある。
+31, 46, 17, 58, 23, 64, 39, 52
+この配列から、番号64を線形探索で探す。先頭から順に一つずつ比べ、見つかったところで探すのをやめるとき、要素と比べる回数は何回でしょうか。次のア〜エから1つ選んでください。</h3><ul class="options"><li><b>ア</b>3回</li><li><b>イ</b>5回</li><li><b>ウ</b>6回</li><li><b>エ</b>8回</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：ウ</p><table class="verdicts"><tr><th>ア</th><td class="mark">×</td><td>後ろから数えた位置です。線形探索は先頭から比べます。</td></tr><tr><th>イ</th><td class="mark">×</td><td>64の前にある要素の数です。64そのものと比べた1回も数えます。</td></tr><tr><th>ウ</th><td class="mark">○</td><td>64は先頭から6番目にあるので、1番目から6番目まで、6回比べて見つかります。</td></tr><tr><th>エ</th><td class="mark">×</td><td>すべての要素と比べた回数で、見つからなかったときの回数です。</td></tr></table><div class="static-step"><h4>1. 先頭から比べていく</h4><pre class="step-formula">31、46、17、58、23 → どれも64ではない(5回)
+6番目の64 → 一致(6回目)</pre><p>線形探索は並び順を問わず、先頭から一つずつ比べます。</p></div><div class="static-step"><h4>2. 回数を数える</h4><pre class="step-formula">5 + 1 = 6</pre><p>見つかった要素と比べた1回も含めて、6回です。答えはウです。</p></div></details></article><article class="exercise static"><div class="sub">問題 6　2分探索で比べる回数</div><h3>小さい順に並んだ次の9個の値を、要素番号1から9の配列に入れた。
+3, 8, 11, 17, 24, 29, 35, 42, 56
+この配列から35を2分探索で探す。探す範囲の真ん中の要素番号は (左端の要素番号 ＋ 右端の要素番号) ÷ 2 の小数点以下を切り捨てて決め、真ん中の要素が35でなければ、35が大きいか小さいかで範囲を半分に狭める。35が見つかるまでに、要素と比べる回数は何回でしょうか。次のア〜エから1つ選んでください。</h3><ul class="options"><li><b>ア</b>1回</li><li><b>イ</b>2回</li><li><b>ウ</b>3回</li><li><b>エ</b>7回</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：イ</p><table class="verdicts"><tr><th>ア</th><td class="mark">×</td><td>最初の真ん中は5番目の24で、35ではありません。</td></tr><tr><th>イ</th><td class="mark">○</td><td>1回目は5番目の24と比べ、範囲を6番目から9番目に狭めます。2回目は7番目の35と比べて見つかります。</td></tr><tr><th>ウ</th><td class="mark">×</td><td>2回目の真ん中を、(6 + 9) ÷ 2 = 7.5 を切り上げて8番目の42にすると、3回になります。問題文は切り捨てると決めています。</td></tr><tr><th>エ</th><td class="mark">×</td><td>先頭から順に比べる線形探索の回数です。</td></tr></table><div class="static-step"><h4>1. 1回目の真ん中と比べる</h4><pre class="step-formula">(1 + 9) ÷ 2 = 5
+5番目の値は24、35 ＞ 24</pre><p>35は24より大きいので、35があるのは6番目より後です。範囲を6番目から9番目に狭めます。</p></div><div class="static-step"><h4>2. 2回目の真ん中と比べる</h4><pre class="step-formula">(6 + 9) ÷ 2 = 7.5 → 7
+7番目の値は35 → 一致</pre><p>小数点以下を切り捨てて7番目です。2回で見つかりました。答えはイです。</p></div></details></article><article class="exercise static"><div class="sub">問題 7　整列の1回目の後の並び</div><h3>次のプログラムは、配列 a の隣どうしを左から比べ、左の方が大きければ入れかえる処理を、1回だけ通して行うものである。実行し終えたときの配列 a の並びはどれでしょうか。次のア〜エから1つ選んでください。</h3><pre class="code">整数型の配列: a ← {5, 2, 7, 1, 4}
+整数型: i, tmp
+for (i を 1 から 4 まで 1 ずつ増やす)
+  if (a[i] ＞ a[i + 1])
+    tmp ← a[i]
+    a[i] ← a[i + 1]
+    a[i + 1] ← tmp
+  endif
+endfor</pre><ul class="options"><li><b>ア</b>{1, 2, 4, 5, 7}</li><li><b>イ</b>{2, 5, 7, 1, 4}</li><li><b>ウ</b>{2, 1, 5, 4, 7}</li><li><b>エ</b>{2, 5, 1, 4, 7}</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：エ</p><table class="verdicts"><tr><th>ア</th><td class="mark">×</td><td>すべて小さい順に並んだ形です。1回通しただけでは、端にいちばん大きい値が決まるだけで、全体はまだそろいません。</td></tr><tr><th>イ</th><td class="mark">×</td><td>i が1のときの入れかえだけで止めています。for は i が4になるまで続きます。</td></tr><tr><th>ウ</th><td class="mark">×</td><td>{2, 1, 5, 4, 7} は、2回目に通したときの途中の並びです。1回目では、i が2のときに5と7を比べて入れかえず、5はその後は動きません。</td></tr><tr><th>エ</th><td class="mark">○</td><td>i が1で5と2、i が3で7と1、i が4で7と4を入れかえ、いちばん大きい7が右端に来ます。</td></tr></table><div class="static-step"><h4>1. i を1から4まで変えて、1回ずつたどる</h4><pre class="step-formula">i ＝ 1：5 ＞ 2 → 入れかえ → {2, 5, 7, 1, 4}
+i ＝ 2：5 ＞ 7 → 成り立たない
+i ＝ 3：7 ＞ 1 → 入れかえ → {2, 5, 1, 7, 4}
+i ＝ 4：7 ＞ 4 → 入れかえ → {2, 5, 1, 4, 7}</pre><p>tmp は、入れかえる間、a[i] の値を一時的に預かる変数です。</p></div><div class="static-step"><h4>2. 結果を確かめる</h4><pre class="step-formula">右端 a[5] ＝ 7(いちばん大きい値)</pre><p>1回通すと、いちばん大きい値が右端に決まります。答えはエです。</p></div></details></article><article class="exercise static"><div class="sub">問題 8　スタックとキューから取り出す順</div><h3>ある修理店では、預かった機械の伝票を、ある場合はスタックに、ある場合はキューに入れて管理する。伝票A、B、Cの順に三つ入れたあと、一つ取り出し、次に伝票Dを入れ、さらに二つ続けて取り出す。キューで管理したときと、スタックで管理したときの、それぞれ最後に取り出す伝票の組合せとして、正しいものはどれでしょうか。次のア〜エから1つ選んでください。</h3><ul class="options"><li><b>ア</b>キュー：D　スタック：B</li><li><b>イ</b>キュー：C　スタック：D</li><li><b>ウ</b>キュー：C　スタック：B</li><li><b>エ</b>キュー：A　スタック：C</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：ウ</p><table class="verdicts"><tr><th>ア</th><td class="mark">×</td><td>キューでは、Dは最後に入れたので、取り出すのは A、B、C の後になります。</td></tr><tr><th>イ</th><td class="mark">×</td><td>スタックで2番目に取り出すのがDで、最後(3番目)はその下にあるBです。</td></tr><tr><th>ウ</th><td class="mark">○</td><td>キューは入れた順に A、B、C と取り出し、スタックは上から C、D、B と取り出します。</td></tr><tr><th>エ</th><td class="mark">×</td><td>それぞれ最初に取り出す伝票です。問われているのは最後に取り出す伝票です。</td></tr></table><div class="static-step"><h4>1. キューでたどる</h4><pre class="step-formula">入れる A、B、C → [A, B, C]
+取り出す → A、残り [B, C]
+Dを入れる → [B, C, D]
+二つ取り出す → B、C</pre><p>キューは先に入れたものから取り出すので、最後に取り出すのはCです。</p></div><div class="static-step"><h4>2. スタックでたどる</h4><pre class="step-formula">入れる A、B、C → 上から [C, B, A]
+取り出す → C、残り [B, A]
+Dを入れる → 上から [D, B, A]
+二つ取り出す → D、B</pre><p>スタックは最後に入れたものから取り出すので、最後に取り出すのはBです。組合せはウです。</p></div></details></article><article class="exercise static"><div class="sub">問題 9　前の日より増えた日を数える</div><h3>次の本文とプログラムを読んで、答えてください。プログラムを実行し終えたときの、変数 up の値はいくつでしょうか。次のア〜エから1つ選んでください。</h3><blockquote class="passage">ある青果の卸の会社は、6日間の出荷の箱数を、1日目から順に配列 hako に入れた。前の日より出荷が増えた日の数を調べるため、次のプログラムを作った。2日目からは、その日の箱数を前の日の箱数と比べる。</blockquote><pre class="code">整数型の配列: hako ← {23, 31, 28, 35, 35, 41}
+整数型: up ← 0
+整数型: d
+for (d を 2 から hakoの要素数 まで 1 ずつ増やす)
+  if (hako[d] ＞ hako[d − 1])
+    up ← up + 1
+  endif
+endfor</pre><ul class="options"><li><b>ア</b>2</li><li><b>イ</b>3</li><li><b>ウ</b>4</li><li><b>エ</b>5</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：イ</p><table class="verdicts"><tr><th>ア</th><td class="mark">×</td><td>どこかの増えた日を見落としています。2日目、4日目、6日目の3日が増えています。</td></tr><tr><th>イ</th><td class="mark">○</td><td>前の日より大きいのは、2日目(31 ＞ 23)、4日目(35 ＞ 28)、6日目(41 ＞ 35)の3日です。</td></tr><tr><th>ウ</th><td class="mark">×</td><td>5日目の35を、前の日の35と同じなのに数えています。条件は「＞」なので、等しい日は数えません。</td></tr><tr><th>エ</th><td class="mark">×</td><td>d が2から6まで繰り返す回数です。up が増えるのは、条件が成り立つときだけです。</td></tr></table><div class="static-step"><h4>1. d を2から6まで変えて比べる</h4><pre class="step-formula">d ＝ 2：31 ＞ 23 → 成り立つ、up ← 1
+d ＝ 3：28 ＞ 31 → 成り立たない
+d ＝ 4：35 ＞ 28 → 成り立つ、up ← 2
+d ＝ 5：35 ＞ 35 → 成り立たない
+d ＝ 6：41 ＞ 35 → 成り立つ、up ← 3</pre><p>hako[d − 1] は前の日の箱数です。d が1から始まらないのは、1日目には前の日がないからです。</p></div><div class="static-step"><h4>2. 等しい日の扱いを確かめる</h4><pre class="step-formula">35 ＞ 35 は成り立たない(35 ≧ 35 なら成り立つ)</pre><p>「＞」は等しい値を含みません。up は3です。答えはイです。</p></div></details></article><article class="exercise static"><div class="sub">問題 10　最も軽い荷物を探す条件を選ぶ</div><h3>次の本文とプログラムを読んで、答えてください。プログラムの (a) に入れる条件として、正しいものはどれでしょうか。次のア〜エから1つ選んでください。</h3><blockquote class="passage">ある運送会社は、荷物の重さを配列 w に入れ、最も軽い荷物の要素番号を変数 p に求める次のプログラムを作った。w の要素の値は、どれも互いに異なる。p には、それまでに調べた中で最も軽い荷物の要素番号を入れておき、2番目の要素から順に、その荷物と比べていく。</blockquote><pre class="code">整数型: p ← 1
+整数型: i
+for (i を 2 から wの要素数 まで 1 ずつ増やす)
+  if ( (a) )
+    p ← i
+  endif
+endfor</pre><ul class="options"><li><b>ア</b>w[i] ＜ w[p]</li><li><b>イ</b>w[i] ＞ w[p]</li><li><b>ウ</b>w[i] ＜ w[i − 1]</li><li><b>エ</b>i ＜ p</li></ul><details class="exercise-answer"><summary>答えと解説を見る</summary><p>答え：ア</p><table class="verdicts"><tr><th>ア</th><td class="mark">○</td><td>調べている荷物が、それまでで最も軽い荷物より軽いときだけ、p をその要素番号に替えます。最後まで調べると、p は最も軽い荷物の要素番号になります。</td></tr><tr><th>イ</th><td class="mark">×</td><td>重いときに p を替えるので、最も重い荷物の要素番号を求めることになります。</td></tr><tr><th>ウ</th><td class="mark">×</td><td>隣の要素としか比べていません。たとえば w が {2, 5, 4} だと、4 ＜ 5 で p が3になりますが、最も軽いのは1番目の2です。</td></tr><tr><th>エ</th><td class="mark">×</td><td>要素番号どうしを比べていて、重さを見ていません。i はいつも p より大きいので、この条件は成り立たず、p は1のまま変わりません。</td></tr></table><div class="static-step"><h4>1. p が表すものを確かめる</h4><pre class="step-formula">p：それまでに調べた中で、最も軽い荷物の要素番号
+w[p]：その荷物の重さ</pre><p>新しく調べる荷物 w[i] は、w[p] と比べればよいことがわかります。</p></div><div class="static-step"><h4>2. p を替える条件を決める</h4><pre class="step-formula">w[i] が w[p] より軽い → p ← i</pre><p>より軽い荷物が見つかったときだけ、最も軽い荷物の番号を替えます。条件は w[i] ＜ w[p] です。</p></div><div class="static-step"><h4>3. 例で確かめる</h4><pre class="step-formula">w ＝ {2, 5, 4}
+i ＝ 2：5 ＜ 2 → 成り立たない
+i ＝ 3：4 ＜ 2 → 成り立たない
+p ＝ 1</pre><p>最も軽い1番目の2が、正しく選ばれます。ウの条件では、この例で p が3になってしまいます。答えはアです。</p></div></details></article><a class="btn red" href="../#/practice/ip-algorithm">一問ずつ解く画面で開く</a></div><div class="blk"><div class="rule"></div><h2>この単元が要る目標</h2><div class="btns"><a class="btn" href="ip">ITパスポート</a></div></div><nav class="goals" aria-label="到達点"><p><b>資格・試験の勉強の順番</b>　<a href="../n/boki2">日商簿記2級</a> ｜ <a href="../n/boki3">日商簿記3級</a> ｜ <a href="../n/fe">基本情報技術者試験</a> ｜ <a href="../n/fp3">FP3級</a> ｜ <a href="../n/ip">ITパスポート</a> ｜ <a href="../n/kmn-suuteki">公務員の数的処理</a> ｜ <a href="../n/kounin-math">高卒認定の数学</a> ｜ <a href="../n/spi">SPI</a> ｜ <a href="../n/takken">宅建(宅地建物取引士試験)</a> ｜ <a href="../n/tamatebako">玉手箱</a> ｜ <a href="../n/tgweb">TG-WEB</a></p><p><b>就活・転職</b>　<a href="../n/game-naitei">ゲーム業界の転職の内定</a> ｜ <a href="../n/hoiku-naitei">保育士の転職の内定</a> ｜ <a href="../n/it-naitei">ITエンジニアの転職の内定</a> ｜ <a href="../n/kaigo-naitei">介護職の転職の内定</a> ｜ <a href="../n/maker-naitei">メーカー技術職の転職の内定</a> ｜ <a href="../n/sekou-naitei">施工管理の転職の内定</a> ｜ <a href="../n/shu-naitei">内定</a> ｜ <a href="../n/ten-naitei">転職の内定</a></p></nav><div class="foot">HOW TO LEARN ANYTHING ｜ Howtree　<a href="../about">運営者・紹介リンク・データの扱い</a></div></div>
+</body>
+</html>
