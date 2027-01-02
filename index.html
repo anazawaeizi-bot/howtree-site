@@ -546,8 +546,8 @@ window.HOWTREE_DATA = {"config":{"name":"Howtree","tagline":"資格・試験の�
     var st = diagStats(id, bits), full = st.order.filter(function (c) { return st.by[c].ok === st.by[c].n; }).map(diagShort), zero = st.order.filter(function (c) { return st.by[c].ok === 0; }).map(diagShort);
     var ok = bits.split('').filter(function (b) { return b === '1'; }).length, n = bits.length;
     var pick = function (xs) { var h = 0; for (var i = 0; i < bits.length; i++) h = (h * 31 + (bits[i] === '1' ? i + 7 : 3)) % 9973; return xs[h % xs.length]; };
-    if (ok === n) return pick(['ちょっと誰かに言ってくる。', '履歴書に書いていいですか？']);
-    if (!ok) return pick(['正解とは全問ですれ違った。', '逆にどうやったんだ私。']);
+    if (ok === n) return '母さん、冷蔵庫に貼っといて。';
+    if (!ok) return '私より下の人、集合。';
     if (ok === n - 1) { var miss = st.order.filter(function (c) { return st.by[c].ok < st.by[c].n; }).map(diagShort)[0]; return miss + 'のせいで祝賀会は中止。'; }
     if (full.length && zero.length) return pick([full[0] + 'で稼いで' + zero[0] + 'で溶かした。', full[0] + 'の神、' + zero[0] + 'の赤ちゃん。']);
     if (zero.length) return pick([zero[0] + 'とは初対面でした。', zero[0] + '、ちょっと廊下に出ようか。', zero[0] + 'の授業、私いた？']);
