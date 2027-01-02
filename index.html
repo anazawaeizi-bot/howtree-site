@@ -536,43 +536,55 @@ window.HOWTREE_DATA = {"config":{"name":"Howtree","tagline":"資格・試験の�
   }
   // 習う学年。前提の線(must)をたどって、最初に learned_in のある単元を使う
   function gradeOf(u) {
-    var seen = {}, q = [u];
-    while (q.length) { var k = q.shift(); if (!k || seen[k] || !N[k]) continue; seen[k] = 1; if (N[k].learned_in) return N[k].learned_in; (N[k].requires || []).forEach(function (r) { if (r.level === 'must') q.push(r.id); }); }
-    return '';
+    var seen = {}, q = [[u, 0]];
+    while (q.length) { var x = q.shift(), k = x[0]; if (!k || seen[k] || !N[k]) continue; seen[k] = 1; if (N[k].learned_in) return { unit: k, grade: N[k].learned_in, depth: x[1] }; (N[k].requires || []).forEach(function (r) { if (r.level === 'must') q.push([r.id, x[1] + 1]); }); }
+    return null;
   }
+  // 結果の一言(2027-01-02 ヒナ(GPT)と作った)。本人が自分の結果にツッコむ温度で、画像に載るので20字ほどまで
+  function diagShort(c) { return String(c).replace(/^場合の数と/, '').replace(/^割合と/, '').replace(/・仕事算/, '').replace(/の読み取り$/, ''); }
   function diagQuip(id, bits) {
-    var st = diagStats(id, bits), full = st.order.filter(function (c) { return st.by[c].ok === st.by[c].n; }), zero = st.order.filter(function (c) { return st.by[c].ok === 0; });
+    var st = diagStats(id, bits), full = st.order.filter(function (c) { return st.by[c].ok === st.by[c].n; }).map(diagShort), zero = st.order.filter(function (c) { return st.by[c].ok === 0; }).map(diagShort);
     var ok = bits.split('').filter(function (b) { return b === '1'; }).length, n = bits.length;
-    if (ok === n) return '全分野で満点。今すぐ受けても戦える';
-    if (!ok) return '全分野で撃沈。でも、ここからが伸びしろ';
-    var worst = zero.length ? zero : st.order.slice().sort(function (a, b) { return st.by[a].ok / st.by[a].n - st.by[b].ok / st.by[b].n; }).slice(0, 1);
-    return (full.length ? full.slice(0, 2).join('と') + 'は満点、' : '') + worst.slice(0, 2).join('と') + (zero.length ? 'で撃沈' : 'が弱点');
+    var pick = function (xs) { var h = 0; for (var i = 0; i < bits.length; i++) h = (h * 31 + (bits[i] === '1' ? i + 7 : 3)) % 9973; return xs[h % xs.length]; };
+    if (ok === n) return pick(['ちょっと誰かに言ってくる。', '履歴書に書いていいですか？']);
+    if (!ok) return pick(['正解とは全問ですれ違った。', '逆にどうやったんだ私。']);
+    if (ok === n - 1) { var miss = st.order.filter(function (c) { return st.by[c].ok < st.by[c].n; }).map(diagShort)[0]; return miss + 'のせいで祝賀会は中止。'; }
+    if (full.length && zero.length) return pick([full[0] + 'で稼いで' + zero[0] + 'で溶かした。', full[0] + 'の神、' + zero[0] + 'の赤ちゃん。']);
+    if (zero.length) return pick([zero[0] + 'とは初対面でした。', zero[0] + '、ちょっと廊下に出ようか。', zero[0] + 'の授業、私いた？']);
+    if (full.length) return pick([full[0] + 'だけは任せて。だけは。', full[0] + 'で育ったと言ってもいい。']);
+    if (ok <= 3) return pick(['数学とは距離を置いてます。', '正解の一問一問が愛おしい。']);
+    if (ok <= 6) return pick(['知ってる私と知らない私がいる。', '半分くらいは前世の記憶。']);
+    return pick(['惜しい。自慢する準備してたのに。', '満点のスクショ撮りたかった。']);
   }
   function diagSting(id, bits) {
     var rows = diagChapters(id);
-    for (var i = 0; i < rows.length; i++) { if (bits[i] === '0' && rows[i].unit) { var g = gradeOf(rows[i].unit); if (g) return '「' + rows[i].chapter + '」の土台は、' + g + 'で習う内容です。'; } }
-    return '';
+    // 習う時期が早いほど刺さるので、いちばん早い学年を選ぶ
+    function gradeRank(t) { var m = String(t).match(/(小学|中学|高校)?(\d)/); return m ? ({ '小学': 0, '中学': 6, '高校': 9 }[m[1]] || 0) + +m[2] : 99; }
+    // 間違えた問題のうち、すぐ下の前提(1段まで)が学校で習う単元のものを選ぶ。推論のように遠いものは刺さらないので出さない
+    var best = null;
+    for (var i = 0; i < rows.length; i++) { if (bits[i] === '0' && rows[i].unit) { var g = gradeOf(rows[i].unit); if (g && g.depth <= 1 && (!best || gradeRank(g.grade) < gradeRank(best.grade))) best = g; } }
+    return best;
   }
   function diagResultHtml(id) {
     var bits = diagBits(id), n = bits.length, ok = bits.split('').filter(function (b) { return b === '1'; }).length, ms = (load(DIAG_KEY) || {})[id];
     var quip = diagQuip(id, bits), st = diagStats(id, bits);
     var vs = diagVs && diagVs.bits.length === n ? diagVs : null;
     var link = location.origin + '/#/practice/' + encodeURIComponent(id) + '?vs=' + bits + (ms ? '.' + Math.round(ms / 1000) : '');
-    var text = N[id].practice.title + '\n' + n + '問中' + ok + '問。' + quip + '。\n私の記録を超えられる？';
+    var text = N[id].practice.title + '\n' + n + '問中' + ok + '問。' + quip + '\n私の記録を超えられる？';
     var table = '<table class="field-score"><thead><tr><th>分野</th><th>あなた</th>' + (vs ? '<th>挑戦状の相手</th>' : '') + '</tr></thead><tbody>' + st.order.map(function (c) {
       var o = vs ? diagStats(id, vs.bits).by[c] : null;
       return '<tr><td>' + esc(c) + '</td><td>' + st.by[c].ok + ' / ' + st.by[c].n + '</td>' + (o ? '<td>' + o.ok + ' / ' + o.n + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table>';
     var versus = '';
     if (vs) {
       var theirs = vs.bits.split('').filter(function (b) { return b === '1'; }).length;
-      var res = ok > theirs ? 'あなたの勝ち' : ok < theirs ? '相手の勝ち' : (ms && vs.sec ? (Math.round(ms / 1000) < vs.sec ? '同点。速かったあなたの勝ち' : Math.round(ms / 1000) > vs.sec ? '同点。速かった相手の勝ち' : '完全に引き分け') : '引き分け');
+      var res = ok > theirs ? '勝ちました。態度に出していこう。' : ok < theirs ? '負けました。もう一回って言っていい？' : (ms && vs.sec ? (Math.round(ms / 1000) < vs.sec ? '頭脳は互角。指の速さで勝った。' : Math.round(ms / 1000) > vs.sec ? '頭脳は互角。指の速さで負けた。' : 'もう二人で就活しよう。') : 'もう二人で就活しよう。');
       versus = '<p class="diag-versus"><b>' + esc(res) + '</b>　あなた ' + ok + '問' + (ms ? '（' + mmss(ms) + '）' : '') + ' ／ 相手 ' + theirs + '問' + (vs.sec ? '（' + mmss(vs.sec * 1000) + '）' : '') + '</p>';
     }
     var weak = []; st.order.forEach(function (c) { st.by[c].units.forEach(function (u) { if (u && weak.indexOf(u) < 0) weak.push(u); }); });
     var job = '<div class="diag-next"' + (diagPurpose === 'job' ? '' : ' hidden') + '><p>間違えた分野の単元から練習すると近道です。</p><ul>' + weak.map(function (u) { return '<li><a href="#/practice/' + encodeURIComponent(u) + '">' + esc(N[u].name) + 'の練習</a></li>'; }).join('') + '</ul>' +
       (N['spi-nonverbal'] ? '<p><a class="btn red" href="#/practice/spi-nonverbal">非言語の模擬テスト（20問）を解く</a> <a class="link" href="#/g/spi">SPIの木を見る</a></p>' : '') + '</div>';
     var play = '<div class="diag-next"' + (diagPurpose === 'play' ? '' : ' hidden') + '><p>同じ10問で、友だちや家族に挑戦してもらえます。相手が解き終わると、二人の結果が並びます。</p></div>';
-    return '<section class="practice-result diag-result"><h3>' + n + '問中 ' + ok + '問 正解</h3><p class="diag-quip">' + esc(quip) + '</p>' + (diagSting(id, bits) ? '<p class="note">' + esc(diagSting(id, bits)) + '</p>' : '') + (ms ? '<p class="note">かかった時間 ' + mmss(ms) + '。</p>' : '') + versus + table +
+    return '<section class="practice-result diag-result"><h3>' + n + '問中 ' + ok + '問 正解</h3><p class="diag-quip">' + esc(quip) + '</p>' + (function () { var g = diagSting(id, bits); return g ? '<p class="note">' + esc(N[g.unit].name) + 'の基礎は' + esc(g.grade) + 'で習います。<a href="#/practice/' + encodeURIComponent(g.unit) + '">あの頃の私に会いに行こう。</a></p>' : ''; })() + (ms ? '<p class="note">かかった時間 ' + mmss(ms) + '。</p>' : '') + versus + table +
       '<canvas id="diag-card" width="1200" height="630" hidden></canvas>' +
       '<div class="practice-share"><p class="note">私の記録を超えられる？　同じ問題を解いてもらうリンクです：</p><div class="btns">' +
       '<button class="btn fill" data-act="diag-share">挑戦状を送る</button>' +
