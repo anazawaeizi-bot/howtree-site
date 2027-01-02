@@ -254,3 +254,11 @@ a.btn + a.btn { margin-left: 0; }
 .field-score{border-collapse:collapse;margin:8px 0 12px;font-size:14px}.field-score th,.field-score td{border:1px solid #ccc;padding:4px 10px;text-align:left}.practice-share{margin-top:12px}.practice-share .share-text{display:block;width:100%;margin-top:8px;font:inherit;font-size:13px}
 .tips{border-left:4px solid #C9252D;background:#fff;padding:8px 14px;margin:14px 0 0}.tips ul{margin:6px 0 0;padding-left:1.2em;line-height:1.8}.tips h3{font-size:16px;margin:0}
 .tabs-part{flex-basis:100%;font-size:13px;font-weight:700;color:#C9252D;margin:8px 0 2px}
+/* 腕試し(diagnosis) */
+.diag-vs{border-left:4px solid #C9252D;padding:.6em .9em;background:#FFF5F5;font-weight:700}
+.diag-quip{font-size:1.4em;font-weight:700;color:#C9252D;margin:.2em 0 .6em}
+.diag-versus{font-size:1.1em;padding:.6em .9em;background:#F4F5F7}
+.diag-purpose{margin-top:1.5em;border-top:1px solid #DDE0E5;padding-top:1em}
+.diag-entry{display:block;border:2px solid #1B1D22;padding:1em 1.2em;margin:1.2em 0;text-decoration:none;color:inherit}
+.diag-entry b{display:block;font-size:1.2em}
+.diag-entry span{color:#5B6069}
