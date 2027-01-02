@@ -262,3 +262,25 @@ a.btn + a.btn { margin-left: 0; }
 .diag-entry{display:block;border:2px solid #1B1D22;padding:1em 1.2em;margin:1.2em 0;text-decoration:none;color:inherit}
 .diag-entry b{display:block;font-size:1.2em}
 .diag-entry span{color:#5B6069}
+/* 自分が通った道の木 */
+.st-entry{border-color:#C8232C}
+.st-edit label.sub{display:block;margin-top:1em}
+.st-in{width:100%;box-sizing:border-box;font:inherit;padding:.5em .6em;border:1px solid #BFC3C9;background:#fff}
+.st-row{border-left:3px solid #1B1D22;padding:.6em 0 .6em .8em;margin-top:.5em}
+.st-line{display:flex;gap:.5em;align-items:center}
+.st-note{margin-top:.4em;font-size:.92em;resize:vertical}
+.st-tools{display:flex;flex-wrap:wrap;gap:.4em 1.2em;align-items:center;margin-top:.3em;font-size:.9em}
+.st-skip{color:#5B6069}
+.st-del{color:#8A8F98}
+.st-badge{display:inline-block;background:#1B1D22;color:#fff;font-size:.75em;padding:.1em .5em;margin-left:.4em;white-space:nowrap}
+.st-badge.light{background:#E6E8EB;color:#1B1D22}
+.st-line .st-badge{margin-left:0}
+.st-node{border-left:3px solid #BFC3C9;padding:.5em 0 .5em .8em;margin-top:.4em}
+.st-node p{margin:.3em 0 0;color:#5B6069;font-size:.92em}
+.st-node.next{border-left-color:#C8232C;background:#FDF1F1}
+.st-node.next .st-badge{background:#C8232C}
+.st-node.done{border-left-color:#1B1D22;opacity:.6}
+.st-node.skip b{text-decoration:line-through;text-decoration-color:#C8232C}
+.st-mark{float:right;font-size:.85em;color:#5B6069}
+.st-start{margin:.4em 0;padding-left:1.2em}
+.st-unit{font-size:.8em;margin-left:.5em}

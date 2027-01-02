@@ -286,6 +286,28 @@ a.btn + a.btn { margin-left: 0; }
 .diag-entry{display:block;border:2px solid #1B1D22;padding:1em 1.2em;margin:1.2em 0;text-decoration:none;color:inherit}
 .diag-entry b{display:block;font-size:1.2em}
 .diag-entry span{color:#5B6069}
+/* 自分が通った道の木 */
+.st-entry{border-color:#C8232C}
+.st-edit label.sub{display:block;margin-top:1em}
+.st-in{width:100%;box-sizing:border-box;font:inherit;padding:.5em .6em;border:1px solid #BFC3C9;background:#fff}
+.st-row{border-left:3px solid #1B1D22;padding:.6em 0 .6em .8em;margin-top:.5em}
+.st-line{display:flex;gap:.5em;align-items:center}
+.st-note{margin-top:.4em;font-size:.92em;resize:vertical}
+.st-tools{display:flex;flex-wrap:wrap;gap:.4em 1.2em;align-items:center;margin-top:.3em;font-size:.9em}
+.st-skip{color:#5B6069}
+.st-del{color:#8A8F98}
+.st-badge{display:inline-block;background:#1B1D22;color:#fff;font-size:.75em;padding:.1em .5em;margin-left:.4em;white-space:nowrap}
+.st-badge.light{background:#E6E8EB;color:#1B1D22}
+.st-line .st-badge{margin-left:0}
+.st-node{border-left:3px solid #BFC3C9;padding:.5em 0 .5em .8em;margin-top:.4em}
+.st-node p{margin:.3em 0 0;color:#5B6069;font-size:.92em}
+.st-node.next{border-left-color:#C8232C;background:#FDF1F1}
+.st-node.next .st-badge{background:#C8232C}
+.st-node.done{border-left-color:#1B1D22;opacity:.6}
+.st-node.skip b{text-decoration:line-through;text-decoration-color:#C8232C}
+.st-mark{float:right;font-size:.85em;color:#5B6069}
+.st-start{margin:.4em 0;padding-left:1.2em}
+.st-unit{font-size:.8em;margin-left:.5em}
 
 </style>
 </head>
@@ -1572,6 +1594,182 @@ window.HOWTREE_DATA = {"config":{"name":"Howtree","tagline":"資格・試験の�
     app.innerHTML='<div class="wrap narrow">'+header()+'<div class="band"><div><span class="tag">'+esc(N[goal].name)+'</span><h1>開始地点を確認する</h1><p>'+ (done?'結果の見直し':(chk.i+1)+' / '+chk.ids.length+'問・途中で終えられます')+'</p></div></div><p class="note">独自の確認問題です。SPIの実問題や能力判定ではありません。反映ボタンを押すまでは、既存の習得記録は変更しません。結果画面でチェックを直せます。</p><div class="card">'+card+'</div><p><a class="link" href="#/g/'+goal+'">反映せず木を見る</a></p>'+footer()+'</div>';
   }
 
+  // ---- 自分が通った道の木(2027-01-02 ユーザーの案「来た人が自分で木を建てられる」) ----
+  // 一本の話 = 書いた人の出発点(最初から持っていたもの) + できるようになったことを、てっぺんから遡って書いた道。
+  // サーバーは使わない。書きかけは端末に残し、見せるときは話そのものを URL(#/story?d=…)に詰める。
+  // 見る人は、できる所に印を付けると、次に手を付けられる所(前の段がそろったもの)が光る。
+  var STORY_DRAFT_KEY = 'howtree.story.draft.v1', STORY_MINE_KEY = 'howtree.story.mine.v1';
+  var storyDraft = null, storyView = null, storyViewKey = '', storyMsg = '';
+  function storyEmpty() { return { v: 1, title: '', author: '', about: '', start: [], steps: [{ id: 's1', name: '', note: '', skip: false, req: [] }], top: 's1', from: null }; }
+  function storyClean(s) {
+    // URL から来た話は信用しない。形を確かめ、字数を切り、輪になった線を外す。
+    if (!s || typeof s !== 'object' || !Array.isArray(s.steps) || !s.steps.length) return null;
+    var cut = function (x, n) { return String(x == null ? '' : x).slice(0, n); };
+    var steps = s.steps.slice(0, 80).map(function (p) { return { id: cut(p && p.id, 12), name: cut(p && p.name, 40), note: cut(p && p.note, 300), skip: !!(p && p.skip), req: Array.isArray(p && p.req) ? p.req.slice(0, 20).map(function (r) { return cut(r, 12); }) : [] }; });
+    var ids = {}; steps.forEach(function (p) { if (p.id) ids[p.id] = p; });
+    steps = steps.filter(function (p) { return p.id && ids[p.id] === p; });
+    steps.forEach(function (p) { p.req = p.req.filter(function (r, i, a) { return ids[r] && r !== p.id && a.indexOf(r) === i; }); });
+    var top = ids[s.top] ? s.top : steps[0].id;
+    // 輪を外す: てっぺんからたどって、たどり中の点へ戻る線を切る
+    var state = {};
+    (function walk(id) { state[id] = 1; ids[id].req = ids[id].req.filter(function (r) { if (state[r] === 1) return false; if (!state[r]) walk(r); return true; }); state[id] = 2; })(top);
+    var from = s.from && typeof s.from === 'object' ? { title: cut(s.from.title, 60), author: cut(s.from.author, 30), url: /^#\/story\?d=[\w.-]+$/.test(String(s.from.url || '')) ? cut(s.from.url, 8000) : '' } : null;
+    return { v: 1, title: cut(s.title, 60), author: cut(s.author, 30), about: cut(s.about, 200), start: Array.isArray(s.start) ? s.start.slice(0, 30).map(function (x) { return cut(x, 40); }).filter(Boolean) : [], steps: steps, top: top, from: from && from.title ? from : null };
+  }
+  function storyStep(s, id) { for (var i = 0; i < s.steps.length; i++) if (s.steps[i].id === id) return s.steps[i]; return null; }
+  function storyNewId(s) { var n = s.steps.length + 1; while (storyStep(s, 's' + n)) n++; return 's' + n; }
+  // てっぺんから届く点だけを、前の段が先に来る順(通った順)で返す
+  function storyOrder(s) {
+    var seen = {}, out = [];
+    (function walk(id) { if (seen[id]) return; seen[id] = 1; var p = storyStep(s, id); if (!p) return; p.req.forEach(walk); out.push(p); })(s.top);
+    return out;
+  }
+  // 見せる用の URL。圧縮できるブラウザは deflate して "z"、できなければそのまま "j" を頭に付ける。
+  function b64u(bytes) { var t = ''; for (var i = 0; i < bytes.length; i++) t += String.fromCharCode(bytes[i]); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var b = atob(t), out = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) out[i] = b.charCodeAt(i); return out; }
+  function storyEncode(s) {
+    var raw = new TextEncoder().encode(JSON.stringify(s));
+    if (typeof CompressionStream !== 'function') return Promise.resolve('j' + b64u(raw));
+    return new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer().then(function (buf) { return 'z' + b64u(new Uint8Array(buf)); });
+  }
+  function storyDecode(d) {
+    try {
+      var kind = d.charAt(0), bytes = unb64u(d.slice(1));
+      if (kind === 'j') return Promise.resolve(storyClean(JSON.parse(new TextDecoder().decode(bytes))));
+      if (kind !== 'z' || typeof DecompressionStream !== 'function') return Promise.resolve(null);
+      return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text().then(function (t) { return storyClean(JSON.parse(t)); }, function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function storyUnitLink(name) {
+    // 書いた段の名前が、サイトの単元の名前と同じなら、その単元へのリンクを付ける
+    var k = Object.keys(N).filter(function (x) { return N[x].name === name; })[0];
+    return k ? ' <a class="st-unit" href="n/' + encodeURIComponent(k) + '.html">単元を見る</a>' : '';
+  }
+
+  function storyEntryHtml() {
+    return '<a class="diag-entry st-entry" href="#/story/new"><b>あなたが通った道を、木にする</b><span>いまできることをてっぺんに置いて、「その前に何ができるようになった？」を遡って書くだけ。URLで人に見せられます。</span></a>';
+  }
+
+  // 書く画面。てっぺんから、前の段を入れ子で書いていく。
+  function storyEditRows(s, id, depth, seen) {
+    var p = storyStep(s, id); if (!p || seen[id]) return ''; seen[id] = 1;
+    var isTop = id === s.top;
+    var row = '<div class="st-row" style="margin-left:' + Math.min(depth, 8) * 18 + 'px">' +
+      '<div class="st-line">' + (isTop ? '<span class="st-badge">てっぺん</span>' : '<span class="st-badge light">その前</span>') +
+      '<input class="st-in" data-st="name" data-id="' + esc(id) + '" value="' + esc(p.name) + '" maxlength="40" placeholder="' + (isTop ? '例：ギターで1曲通して弾けた' : 'できるようになったこと') + '"></div>' +
+      '<textarea class="st-in st-note" data-st="note" data-id="' + esc(id) + '" maxlength="300" rows="1" placeholder="ひとこと(どう乗り越えた、何を使った、など。なくてよい)">' + esc(p.note) + '</textarea>' +
+      '<div class="st-tools"><button class="link" data-act="st-add" data-id="' + esc(id) + '">＋ その前にできるようになったこと</button>' +
+      '<label class="st-skip"><input type="checkbox" data-st="skip" data-id="' + esc(id) + '"' + (p.skip ? ' checked' : '') + '> 今ならここは飛ばす</label>' +
+      (isTop ? '' : '<button class="link st-del" data-act="st-del" data-id="' + esc(id) + '">消す</button>') + '</div></div>';
+    return row + p.req.map(function (r) { return storyEditRows(s, r, depth + 1, seen); }).join('');
+  }
+  function viewStoryEdit() {
+    if (!storyDraft) storyDraft = storyClean(load(STORY_DRAFT_KEY)) || storyEmpty();
+    var s = storyDraft;
+    app.innerHTML = '<div class="wrap narrow">' + header('<a href="#/">トップ</a>') +
+      '<div class="band"><div><span class="tag">自分が通った道</span><h1>あなたの道を木にする</h1>' +
+      '<p>未来の計画ではなく、もう通った道を書きます。いまできることをてっぺんに置いて、「その前に何ができるようになった？」と一つずつ遡ってください。書いたものはこの端末に残ります。</p></div></div>' +
+      (s.from ? '<p class="note">もとにした木：' + (s.from.url ? '<a href="' + esc(s.from.url) + '">' : '') + esc(s.from.title) + (s.from.author ? '(' + esc(s.from.author) + ')' : '') + (s.from.url ? '</a>' : '') + '。見せるときに「この木に影響された」と表示します。</p>' : '') +
+      '<div class="card st-edit">' +
+      '<label class="sub" for="st-title">題</label><input id="st-title" class="st-in" data-st="title" value="' + esc(s.title) + '" maxlength="60" placeholder="例：独学でギターを1曲弾けるまで">' +
+      '<label class="sub" for="st-author">書いた人(名前かハンドル。なくてよい)</label><input id="st-author" class="st-in" data-st="author" value="' + esc(s.author) + '" maxlength="30">' +
+      '<label class="sub" for="st-about">どんな人か(ひとこと)</label><input id="st-about" class="st-in" data-st="about" value="' + esc(s.about) + '" maxlength="200" placeholder="例：30代の会社員。楽器は初めて">' +
+      '<label class="sub" for="st-start">出発点：始めたときに、もう持っていたもの(1行に1つ)</label>' +
+      '<textarea id="st-start" class="st-in" data-st="start" rows="3" placeholder="例：楽譜は読めない&#10;リズム感は普通&#10;毎日30分は時間がとれた">' + esc(s.start.join('\n')) + '</textarea>' +
+      '<p class="note">記事では見えない「書いた人の前提」です。読む人は、自分と比べて、この道が使えるかを見ます。</p>' +
+      '<div class="sub">通った道</div>' + storyEditRows(s, s.top, 0, {}) +
+      '<div class="btns"><button class="btn red" data-act="st-share">できた。見せるURLを作る</button><button class="btn" data-act="st-clear">白紙に戻す</button></div>' +
+      '<p class="copied" role="status">' + esc(storyMsg) + '</p></div>' + footer() + '</div>';
+    storyMsg = '';
+  }
+  function storySaveDraft() { save(STORY_DRAFT_KEY, storyDraft); }
+
+  // 見る画面。てっぺんを上に、前の段を下へ入れ子で並べる。できる所に印を付けると、次の一手が光る。
+  function storyMarks() { var m = load('howtree.story.marks.v1'); return m && typeof m === 'object' ? m : {}; }
+  function storyNext(s, mark) {
+    return storyOrder(s).filter(function (p) { return !mark[p.id] && p.req.every(function (r) { return mark[r]; }); }).map(function (p) { return p.id; });
+  }
+  function storyViewRows(s, id, depth, seen, mark, next) {
+    var p = storyStep(s, id); if (!p || seen[id]) return ''; seen[id] = 1;
+    var cls = 'st-node' + (mark[id] ? ' done' : next.indexOf(id) >= 0 ? ' next' : '') + (p.skip ? ' skip' : '');
+    return '<div class="' + cls + '" style="margin-left:' + Math.min(depth, 8) * 18 + 'px">' +
+      '<label class="st-mark"><input type="checkbox" data-act="st-mark" data-id="' + esc(id) + '"' + (mark[id] ? ' checked' : '') + '> できる</label>' +
+      '<b>' + esc(p.name || '(名前なし)') + '</b>' + (p.skip ? '<span class="st-badge light">今なら飛ばす</span>' : '') + (next.indexOf(id) >= 0 && !mark[id] ? '<span class="st-badge">次はここ</span>' : '') + storyUnitLink(p.name) +
+      (p.note ? '<p>' + esc(p.note) + '</p>' : '') + '</div>' +
+      p.req.map(function (r) { return storyViewRows(s, r, depth + 1, seen, mark, next); }).join('');
+  }
+  function viewStoryShow(d) {
+    if (storyViewKey !== d) {
+      storyViewKey = d; storyView = 'loading';
+      storyDecode(d).then(function (s) { if (storyViewKey === d) { storyView = s; render(); } });
+    }
+    if (storyView === 'loading') { app.innerHTML = '<div class="wrap narrow">' + header('<a href="#/">トップ</a>') + '<p>木を読み込んでいます。</p></div>'; return; }
+    var s = storyView;
+    if (!s) { app.innerHTML = '<div class="wrap narrow">' + header('<a href="#/">トップ</a>') + '<div class="card"><h1>この木は読めませんでした</h1><p>URLが途中で切れているかもしれません。</p><a class="btn red" href="#/story/new">自分の道を書く</a></div>' + footer() + '</div>'; return; }
+    var all = storyMarks(), mark = all[d.slice(0, 64)] || {}, next = storyNext(s, mark), order = storyOrder(s);
+    var doneCount = order.filter(function (p) { return mark[p.id]; }).length;
+    app.innerHTML = '<div class="wrap narrow">' + header('<a href="#/story/new">自分の道を書く</a>') +
+      '<div class="band"><div><span class="tag">' + esc(s.author || '名前のない人') + 'が通った道</span><h1>' + esc(s.title || storyStep(s, s.top).name || '無題の道') + '</h1>' +
+      (s.about ? '<p>' + esc(s.about) + '</p>' : '') + '</div></div>' +
+      (s.from ? '<p class="note">この木に影響された：' + (s.from.url ? '<a href="' + esc(s.from.url) + '">' : '') + esc(s.from.title) + (s.from.author ? '(' + esc(s.from.author) + ')' : '') + (s.from.url ? '</a>' : '') + '</p>' : '') +
+      '<div class="card"><div class="sub">出発点：始めたときに、もう持っていたもの</div>' +
+      (s.start.length ? '<ul class="st-start">' + s.start.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="note">書いてありません。</p>') +
+      '<p class="note">あなたの出発点と比べてみてください。近ければ、この道はそのまま使えます。</p></div>' +
+      '<div class="card"><div class="sub">通った道(てっぺんから遡る)</div>' +
+      '<p class="note">あなたがもうできる所に印を付けると、次に手を付けられる所が光ります。印はこの端末にだけ残ります。' + (order.length ? ' いま ' + doneCount + ' / ' + order.length + ' 段。' : '') + '</p>' +
+      storyViewRows(s, s.top, 0, {}, mark, next) + '</div>' +
+      '<div class="btns"><button class="btn red" data-act="st-fork">この木をもとに、自分の道を書く</button><button class="btn" data-act="st-copyurl">この木のURLをコピー</button></div>' +
+      '<p class="copied" role="status">' + esc(storyMsg) + '</p>' + footer() + '</div>';
+    storyMsg = '';
+  }
+  function viewStory(h, qs) {
+    var m = /(?:^|&)d=([\w-]{2,12000})/.exec(qs || '');
+    if (h === 'story' && m) viewStoryShow(m[1]); else viewStoryEdit();
+  }
+  function storyCopy(text, ok) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { storyMsg = ok; render(); }, function () { storyMsg = text; render(); });
+    else { storyMsg = text; render(); }
+  }
+  app.addEventListener('input', function (ev) {
+    var el = ev.target, k = el.getAttribute && el.getAttribute('data-st');
+    if (!k || !storyDraft) return;
+    var p = storyStep(storyDraft, el.getAttribute('data-id'));
+    if (k === 'title' || k === 'author' || k === 'about') storyDraft[k] = el.value;
+    else if (k === 'start') storyDraft.start = el.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 30);
+    else if (p && (k === 'name' || k === 'note')) p[k] = el.value;
+    else if (p && k === 'skip') p.skip = el.checked;
+    storySaveDraft();
+  });
+  app.addEventListener('change', function (ev) { if (ev.target.getAttribute && ev.target.getAttribute('data-st') === 'skip') { var p = storyStep(storyDraft, ev.target.getAttribute('data-id')); if (p) { p.skip = ev.target.checked; storySaveDraft(); } } });
+  app.addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-act^="st-"]'); if (!el) return;
+    var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (act === 'st-add') { var nid = storyNewId(storyDraft); storyDraft.steps.push({ id: nid, name: '', note: '', skip: false, req: [] }); storyStep(storyDraft, id).req.push(nid); storySaveDraft(); render(); var f = document.querySelector('[data-st="name"][data-id="' + nid + '"]'); if (f) f.focus(); }
+    else if (act === 'st-del') {
+      // 消した段の前の段は、消した段の後ろの段に付け替える(道を途切れさせない)
+      var gone = storyStep(storyDraft, id);
+      storyDraft.steps.forEach(function (p) { var at = p.req.indexOf(id); if (at >= 0) { p.req.splice(at, 1); gone.req.forEach(function (r) { if (p.req.indexOf(r) < 0) p.req.push(r); }); } });
+      storyDraft.steps = storyDraft.steps.filter(function (p) { return p.id !== id; }); storySaveDraft(); render();
+    }
+    else if (act === 'st-clear') { storyDraft = storyEmpty(); storySaveDraft(); render(); }
+    else if (act === 'st-share') {
+      var s = storyClean(storyDraft);
+      if (!s || !storyStep(s, s.top).name.trim()) { storyMsg = 'てっぺんに、いまできることを書いてください。'; render(); return; }
+      storyEncode(s).then(function (d) {
+        var mine = list(STORY_MINE_KEY); mine.unshift({ title: s.title || storyStep(s, s.top).name, url: '#/story?d=' + d, at: new Date().toISOString() }); save(STORY_MINE_KEY, mine.slice(0, 20));
+        sendEv('story_share', 'story'); location.hash = '#/story?d=' + d;
+      });
+    }
+    else if (act === 'st-mark') { var all = storyMarks(), key = storyViewKey.slice(0, 64); all[key] = all[key] || {}; if (el.checked) all[key][id] = 1; else delete all[key][id]; save('howtree.story.marks.v1', all); rerenderKeepingScroll(); }
+    else if (act === 'st-fork') {
+      var src = storyView; if (!src || src === 'loading') return;
+      var copy = JSON.parse(JSON.stringify(src)); copy.author = ''; copy.about = ''; copy.start = [];
+      copy.from = { title: src.title || storyStep(src, src.top).name, author: src.author, url: '#/story?d=' + storyViewKey };
+      storyDraft = copy; storySaveDraft(); location.hash = '#/story/new';
+    }
+    else if (act === 'st-copyurl') { storyCopy(location.href, 'URLをコピーしました。'); }
+  });
+
   // ---- 画面の切り替えと操作 ----
   var lastGoal = null;
   function render() {
@@ -1585,13 +1783,14 @@ window.HOWTREE_DATA = {"config":{"name":"Howtree","tagline":"資格・試験の�
       var goal = decodeURIComponent(h.slice(2));
       if (goal !== lastGoal) { var resume=load('howtree.resume.v1'); selected = resume && resume.goal===goal && N[resume.node] ? resume.node : goal; reportMode = ''; lastGoal = goal; track('goal', goal); }
       viewGoal(goal);
+    } else if (h === 'story' || h.indexOf('story/') === 0) { viewStory(h, qs);
     } else if (h === 'records') { viewRecords();
     } else if (h === 'check' || h.indexOf('check/') === 0) {
       viewCheck(h.slice(6));
     } else {
       viewTop();
       // 腕試しの入口。viewTop の中に書くと配置の鍵(withGoal〜viewGoal)が変わり、全部の木の配置を選び直すので、描いたあとに差し込む
-      var sec = document.querySelector('#app .sec'); if (sec) sec.insertAdjacentHTML('beforebegin', diagEntryHtml());
+      var sec = document.querySelector('#app .sec'); if (sec) sec.insertAdjacentHTML('beforebegin', diagEntryHtml() + storyEntryHtml());
     }
   }
   function rerenderKeepingScroll() {
